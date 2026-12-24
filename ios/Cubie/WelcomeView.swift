@@ -26,7 +26,12 @@ struct WelcomeView: View {
                             .frame(maxWidth: .infinity).padding(.vertical, 7)
                     }.buttonStyle(.borderedProminent).controlSize(.large).accessibilityIdentifier("welcome-connect")
                         .buttonBorderShape(.roundedRectangle(radius: Layout.cardRadius))
-                    Button("先看看演示", action: explore).controlSize(.large).accessibilityIdentifier("welcome-demo")
+                    // 和主按钮一样大，浅色底，主次一眼分清。
+                    Button(action: explore) {
+                        Text("先看看演示").font(.headline).foregroundStyle(Brand.accent)
+                            .frame(maxWidth: .infinity).padding(.vertical, 7)
+                    }.buttonStyle(.bordered).tint(Brand.accent).controlSize(.large).accessibilityIdentifier("welcome-demo")
+                        .buttonBorderShape(.roundedRectangle(radius: Layout.cardRadius))
                     Text("演示使用示例数据，不会连接或操作真实设备。")
                         .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
